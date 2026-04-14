@@ -65,6 +65,21 @@ export default function DashboardPage() {
             <span className="text-gray-300 select-none">·</span>
             <span className="text-sm text-gray-500">Membership Verification</span>
           </div>
+           <nav className="flex items-center gap-1">
+              <button
+                onClick={() => navigate("/dashboard")}
+                className="text-sm px-3 py-1.5 rounded-md bg-brand-50 text-brand-700 font-medium transition"
+              >
+                Applications
+              </button>
+              <button
+                onClick={() => navigate("/registrations")}
+                className="text-sm px-3 py-1.5 rounded-md text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition"
+              >
+                Registrations
+              </button>
+            </nav>
+          
           <button
             onClick={logout}
             className="text-sm text-gray-500 hover:text-gray-900 transition flex items-center gap-1.5"
