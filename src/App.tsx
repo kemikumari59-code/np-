@@ -4,8 +4,9 @@ import ProtectedRoute from "./components/ProtectedRoute"
 import LoginPage from "./pages/LoginPage"
 import DashboardPage from "./pages/DashboardPage"
 import ApplicationDetailPage from "./pages/ApplicationDetailPage"
-import RegistrationPage from "./pages/RegistrationPage"  
-
+import RegistrationPage from "./pages/RegistrationPage" 
+import AdminLoginPage from "./pages/AdminLoginPage"
+import Admin from "./pages/Admin";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+
           <Route
             path="/dashboard"
             element={
@@ -21,10 +23,16 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-           <Route
+
+          <Route
             path="/registrations"
-            element={<ProtectedRoute><RegistrationPage /></ProtectedRoute>}  
+            element={
+              <ProtectedRoute>
+                <RegistrationPage />
+              </ProtectedRoute>
+            }
           />
+
           <Route
             path="/application/:id"
             element={
@@ -33,6 +41,12 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+
+          <Route path="/admin-login" element={<AdminLoginPage />} />
+
+          {/* ✅ NEW ADMIN PANEL */}
+          <Route path="/new-admin" element={<Admin />} />
+
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
